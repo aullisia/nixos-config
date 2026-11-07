@@ -82,6 +82,7 @@
         # Gaming
         deadlock-mod-manager
         spencer-macro-utilities
+        moonlight-qt
 
         # Other
         efibootmgr
