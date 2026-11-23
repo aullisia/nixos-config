@@ -26,6 +26,10 @@
                   inputs.blender-bin.packages.${final.stdenv.hostPlatform.system}.default
                 else
                   prev.blender.override { rocmSupport = true; };
+              
+              ahwoo =
+                final.callPackage "${inputs.self}/pkgs/ahwoo.nix" { };
+
           })
         ];
       };

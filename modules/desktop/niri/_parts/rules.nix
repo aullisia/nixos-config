@@ -82,6 +82,13 @@
         open-floating = true;
       }
 
+      {
+        matches = [
+          { app-id = "ahwoo_client"; }
+        ];
+        open-floating = false;
+      }
+
       # Spotify
       {
         matches = [

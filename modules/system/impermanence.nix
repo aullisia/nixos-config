@@ -168,6 +168,7 @@
             # Real user data
             "Downloads"
             "Documents"
+            "Games/Ahwoo"
             "Pictures"
             "Videos"
             "Music"
@@ -214,6 +215,11 @@
             ".local/share/geteduroam"
             ".config/Element"
             ".config/libreoffice"
+            ".local/share/direnv"
+            ".java"
+            ".gradle"
+            ".m2"
+            ".android"
           ];
         };
       };
