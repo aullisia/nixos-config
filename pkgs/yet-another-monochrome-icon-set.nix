@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
     owner = "dirn-typo";
     repo = "yet-another-monochrome-icon-set";
     rev = "main";
-    hash = "sha256-hIB8chkm3YUoihKJrerNlL/LqIENMCL0neIDSy+Tjq0=";
+    hash = "sha256-yjrnopR6Y+9Qo4Jp4rNmkS7xqAgVxe1sVbngii7OPgM=";
   };
 
   nativeBuildInputs = [ gtk3 ];

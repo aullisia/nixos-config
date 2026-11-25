@@ -77,6 +77,19 @@
               nh os switch "$FLAKE_DIR#$HOST"
             }
 
+            run() {
+              if [ "$#" -eq 0 ]; then
+                echo "Usage: run <command> [args...]" >&2
+                return 1
+              fi
+
+              local cmd="$1"
+              local logfile="/tmp/''${cmd##*/}.log"
+
+              nohup "$@" >"$logfile" 2>&1 &
+              disown
+            }
+
             zmodload zsh/nearcolor
             ZVM_INIT_MODE=sourcing
 

@@ -220,6 +220,7 @@
             ".gradle"
             ".m2"
             ".android"
+            ".config/Blockbench"
           ];
         };
       };
