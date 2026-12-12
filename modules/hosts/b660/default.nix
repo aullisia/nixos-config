@@ -65,7 +65,8 @@
           allowedUDPPorts = [ 25565 24454 ];
         };
 
-        services.ollama.package = pkgs.ollama-rocm;
+        # Ollama on GPU.
+        ollama-local.acceleration = "rocm";
 
         # winboat.helios.enable = true;
 

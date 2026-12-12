@@ -25,6 +25,7 @@
 
       # Apps
       den.aspects.winboat
+      den.aspects.ollama
     ];
 
     nixos =
@@ -109,7 +110,9 @@
 
         winboat.helios.enable = true;
 
-        services.ollama.package = pkgs.ollama-cuda;
+        # Main Ollama on GPU (fast). Optional CPU/RAM instance for larger models.
+        ollama-local.acceleration = "cuda";
+        ollama-local.cpuInstance.enable = true;
 
         security.sudo.extraRules = [
           {

@@ -79,6 +79,7 @@
         obsidian
         brave
         thunderbird
+        geogebra6
 
         # Gaming
         deadlock-mod-manager

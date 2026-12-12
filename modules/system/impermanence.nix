@@ -144,6 +144,18 @@
             group = "ollama";
             mode = "0755";
           }
+          {
+            directory = "/var/lib/ollama-models-cpu";
+            user = "ollama";
+            group = "ollama";
+            mode = "0755";
+          }
+          {
+            directory = "/var/lib/ollama-cpu";
+            user = "ollama";
+            group = "ollama";
+            mode = "0755";
+          }
         ];
 
         files = [
