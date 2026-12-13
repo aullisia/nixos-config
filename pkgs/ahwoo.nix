@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://neutrino.ahwoo.com/download/linux";
-    hash = "sha256-USbNhzdCkbl6Puu1OBbE9K73O1fp9u/hZgAb4zB4mEQ=";
+    hash = "sha256-YqTQdWCuUEQ5/Oz8lEDqVNMrUcY5X+tg5m5xxGqkyas=";
   };
 
   nativeBuildInputs = [
