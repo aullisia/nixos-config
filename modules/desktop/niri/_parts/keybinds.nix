@@ -6,7 +6,10 @@
 }:
 
 let
-  app = import ./applications.nix { inherit pkgs; };
+  app = import ./applications.nix {
+    inherit pkgs;
+    luciole = config.programs.luciole.package;
+  };
 in
 {
   programs.niri.settings.binds = with config.lib.niri.actions; {

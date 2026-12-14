@@ -52,7 +52,7 @@
           { app-id = "obsidian"; }
           { app-id = "org.ferdium.Ferdium"; }
           { app-id = "spotify"; }
-          { app-id = "nemo"; }
+          { app-id = "dev.noctalia.luciole"; }
           { app-id = "mullvad-vpn"; }
           { app-id = "blueman-manager"; }
           { app-id = "org.gnome.FileRoller"; }

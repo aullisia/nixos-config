@@ -6,6 +6,10 @@
       nixpkgs = {
         config = {
           allowUnfree = true;
+          permittedInsecurePackages = [
+            "clion-2026.2.4.1"
+            "rider-2026.2.4"
+          ];
         };
       };
       nix = {
@@ -23,14 +27,18 @@
           auto-optimise-store = true;
           substituters = [
             "https://cache.nixos.org"
+            # Noctalia project cache (Luciole/Noctalia prebuilt binaries)
+            "https://noctalia.cachix.org"
           ];
           trusted-substituters = [
             # Official nix cache
             "https://cache.nixos.org"
+            "https://noctalia.cachix.org"
           ];
           trusted-public-keys = [
             # Official nix cache
             "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+            "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
           trusted-users = [
             "root"

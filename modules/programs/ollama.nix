@@ -47,7 +47,7 @@
           enable = true;
           user = "ollama";
           group = "ollama";
-          models = "/var/lib/ollama-models";
+          modelsDir = "/var/lib/ollama-models";
           package = pkgFor cfg.acceleration;
           environmentVariables = lib.mkIf (cfg.acceleration == "cpu") {
             # Prefer RAM/CPU execution; speed is not a priority.

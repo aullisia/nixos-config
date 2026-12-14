@@ -23,7 +23,6 @@
       den.aspects.impermanence
 
       # Apps
-      # den.aspects.winboat
 
       # Other
       den.aspects.ollama
@@ -67,8 +66,6 @@
 
         # Ollama on GPU.
         ollama-local.acceleration = "rocm";
-
-        # winboat.helios.enable = true;
 
         security.sudo.extraRules = [
           {

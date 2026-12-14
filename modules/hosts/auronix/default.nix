@@ -24,7 +24,6 @@
       den.aspects.luks
 
       # Apps
-      den.aspects.winboat
       den.aspects.ollama
     ];
 
@@ -104,11 +103,8 @@
         services.power-profiles-daemon.enable = true;
 
         virtualisation.docker.enable = true;
-        virtualisation.docker.enableNvidia = true;
         users.users.aul.extraGroups = [ "docker" ];
         hardware.nvidia-container-toolkit.enable = true;
-
-        winboat.helios.enable = true;
 
         # Main Ollama on GPU (fast). Optional CPU/RAM instance for larger models.
         ollama-local.acceleration = "cuda";

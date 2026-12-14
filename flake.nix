@@ -1,17 +1,10 @@
-# DO-NOT-EDIT. This file was auto-generated using github:vic/flake-file.
+# DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
 # Use `nix run .#write-flake` to regenerate it.
 {
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
     blender-bin.url = "github:edolstra/nix-warez?dir=blender";
-    # Retained Helios GPU bundle; declared in modules/flake-inputs.nix
-    # (`hax helios-bundle`). `nix run .#write-flake` is currently broken by a
-    # flake-file/den input conflict, hence the manual entry here.
-    helios-bundle = {
-      url = "path:/persistent/opt/helios-windows-x64-22.22.288.0";
-      flake = false;
-    };
     den.url = "github:vic/den";
     flake-file.url = "github:vic/flake-file";
     flake-parts = {
@@ -24,11 +17,12 @@
     };
     impermanence.url = "github:nix-community/impermanence";
     import-tree.url = "github:vic/import-tree";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     niri = {
       url = "github:aullisia/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/879f45ee15a3b06fdbbf9b6dc825c5fbca137fcd";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/6ee6809bdeb4bd0d6692c2f5cbb33f4846528edf";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-index-database = {
       url = "github:nix-community/nix-index-database";

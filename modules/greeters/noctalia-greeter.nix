@@ -13,7 +13,7 @@
         inputs.noctalia-greeter.nixosModules.default
       ];
 
-      programs.noctalia-greeter = {
+      services.displayManager.noctalia-greeter = {
         enable = true;
         settings = lib.recursiveUpdate
           { session.default = "niri"; }

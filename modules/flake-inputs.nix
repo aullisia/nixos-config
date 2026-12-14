@@ -3,13 +3,16 @@
 { lib, ... }:
 {
   flake-file.inputs = {
+    # mkForce: flake-file's own import-tree.nix defaults this to
+    # "github:denful/import-tree"; keep the already-locked vic pin.
+    import-tree.url = lib.mkForce "github:vic/import-tree";
     nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     impermanence.url = "github:nix-community/impermanence";
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/879f45ee15a3b06fdbbf9b6dc825c5fbca137fcd";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/6ee6809bdeb4bd0d6692c2f5cbb33f4846528edf";
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,11 +48,12 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter"; 
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    # No `inputs.nixpkgs.follows` on purpose: overriding Luciole's nixpkgs
+    # changes its derivation hash and misses the upstream Cachix cache (see
+    # https://docs.noctalia.dev/luciole/installation/). The `cachix` branch
+    # always points at the latest cached commit.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     blender-bin.url = "github:edolstra/nix-warez?dir=blender";
-    helios-bundle = {
-      url = "path:/home/aul/.local/share/helios-bundle";
-      flake = false;
-    };
   };
 }

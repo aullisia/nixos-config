@@ -183,7 +183,11 @@ in
 
     blur = {
       enable = true;
-      noise = 0.05;
+      # Niri's blur noise is per-pixel dither against banding. At 0.05 it
+      # renders as coarse visible grain on the 1080p AOC (90 dpi) — much
+      # less noticeable on the 191 dpi laptop panel. 0.01 keeps a little
+      # anti-banding dither without the pixelated look (live-tested).
+      noise = 0.01;
       saturation = 1.15;
     };
   };

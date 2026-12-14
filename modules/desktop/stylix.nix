@@ -45,6 +45,7 @@
         stylix = {
           enable = true;
           autoEnable = false;
+          enableReleaseChecks = false;
           polarity = theme.polarity or "dark";
 
           base16Scheme = st.base16Scheme or defScheme;

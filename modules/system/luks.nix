@@ -3,7 +3,7 @@
   den.aspects.luks.nixos =
     { lib, ... }:
     {
-      boot.initrd.systemd.enable = lib.mkDefault true;
+      # boot.initrd.systemd.enable = lib.mkDefault true;
       boot.initrd.availableKernelModules = [
         "aesni_intel"
         "cryptd"

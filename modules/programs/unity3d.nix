@@ -31,7 +31,7 @@
           msbuild
         ];
 
-        rider = pkgs.jetbrains.rider.overrideAttrs (attrs: {
+        rider = pkgs.rider.overrideAttrs (attrs: {
           postInstall = ''
             mv $out/bin/rider $out/bin/.rider-toolless
             makeWrapper $out/bin/.rider-toolless $out/bin/rider \

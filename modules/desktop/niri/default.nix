@@ -2,7 +2,10 @@
 {
   den.aspects.niri = {
     includes = [
-      den.aspects.nemo
+      # Luciole replaces Nemo as the file manager. The Nemo aspect
+      # (modules/programs/nemo.nix) is kept intact for rollback — swap this
+      # line back to `den.aspects.nemo` to restore it.
+      den.aspects.luciole
     ];
     nixos =
       { pkgs, lib, ... }:
@@ -26,7 +29,15 @@
           extraPortals = [
             pkgs.xdg-desktop-portal-gtk
             pkgs.xdg-desktop-portal-gnome
+            # Luciole as the FileChooser (Open/Save dialog) backend.
+            inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];
+          # Written into the desktop-specific niri-portals.conf (the session
+          # is XDG_CURRENT_DESKTOP=niri, so config.common would be shadowed
+          # by it). Other interfaces keep the existing gnome/gtk defaults.
+          config.niri = {
+            "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+          };
         };
 
         # Secret storage for browser/app logins (unlocked via PAM at greetd).
@@ -72,6 +83,16 @@
               source = noct.source or "builtin";
               builtin = noct.builtin or "Catppuccin";
               pure_black_dark = noct.pureBlackDark or false;
+
+              # Built-in Luciole template: Noctalia renders the current
+              # palette (incl. derived container colors + dark/light
+              # variants) to ~/.config/luciole/colors.toml, which Luciole's
+              # "auto" color scheme follows — palette/mode changes in
+              # Noctalia propagate to Luciole live.
+              templates = {
+                enable_builtin_templates = true;
+                builtin_ids = [ "luciole" ];
+              };
             }
             // lib.optionalAttrs (noct ? customPalette) { custom_palette = noct.customPalette; };
 
@@ -82,6 +103,12 @@
 
             shell.niri_overview_type_to_launch_enabled = true;
             shell.setup_wizard_enabled = false;
+
+            # Noctalia < 5.6 defaulted font_family to "sans-serif" (which
+            # fontconfig resolves to DejaVu Sans on this system). 5.6 changed
+            # the empty default to follow the GTK/GNOME system font, which
+            # Stylix sets to Roboto — pin the old default explicitly.
+            shell.font_family = "sans-serif";
 
             shell.panel = {
               clipboard_placement = "attached";
@@ -183,14 +210,16 @@
               capsule_group = [
                 {
                   id = "temps";
-                  fill = "surface_variant";
+                  # "surface_variant" was renamed to "surface_container" in
+                  # Noctalia 5.4; the old name logs a config warning.
+                  fill = "surface_container";
                   opacity = 0.5;
                   padding = 6.0;
                   members = [ "cpu" "temp" ];
                 }
                 {
                   id = "right_icons";
-                  fill = "surface_variant";
+                  fill = "surface_container";
                   opacity = 0.5;
                   padding = 6.0;
                   members = [ "tray" "clipboard" "network" "battery" "noctalia/timer:bar" "session" ];
@@ -220,14 +249,17 @@
               capsule_opacity = 0.5;
               show_labels = false;
               
-              active_color = "primary";
+              # Renamed from the dead `active_color` key (warned as unknown).
+              focused_color = "primary";
               occupied_color = "secondary";
               empty_color = "tertiary";
             };
 
             widget.tray = { drawer = true; };
-            widget.cpu = { display = "text"; stat = "cpu_temp"; visualization = "none"; };
-            widget.temp = { display = "text"; stat = "gpu_temp"; visualization = "none"; };
+            # No `display` key: sysmon presentation is `visualization` +
+            # `show_value` now; "none" + show_value is the old text display.
+            widget.cpu = { stat = "cpu_temp"; visualization = "none"; show_value = true; };
+            widget.temp = { stat = "gpu_temp"; visualization = "none"; show_value = true; };
           };
         };
 

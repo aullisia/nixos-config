@@ -6,7 +6,10 @@
 }:
 {
   # Setup for den
-  flake-file.inputs.flake-file.url = lib.mkDefault "github:vic/flake-file";
+  # mkForce: flake-file's own dendritic/basic.nix sets this to
+  # "github:denful/flake-file" with the same lib.mkDefault priority, which would
+  # otherwise be a conflicting-definition error in `nix flake check`.
+  flake-file.inputs.flake-file.url = lib.mkForce "github:vic/flake-file";
   # mkForce: flake-file's own dendritic.nix sets this to "github:denful/den"
   # with the same lib.mkDefault priority, which would otherwise be a
   # conflicting-definition error in `nix flake check`.
@@ -20,6 +23,10 @@
   den = {
     schema.user.includes = [ den._.mutual-provider ];
     schema.host.includes = [
+      # Preserve user-placed host-class content now that den's user-aspects
+      # transition default is deprecated (it ends 2027-01-01). Explicitly
+      # accepting the battery keeps today's behaviour and silences the warning.
+      den._.user-aspects
       {
         # Global home-manager options for all hosts (old: den.ctx.hm-host.nixos.home-manager)
         nixos.home-manager = {

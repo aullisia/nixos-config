@@ -50,7 +50,7 @@
     {
       imports = [ inputs.impermanence.nixosModules.impermanence ];
 
-      boot.initrd.systemd.enable = true;
+      # boot.initrd.systemd.enable = true;
       boot.initrd.supportedFilesystems = [ "btrfs" ];
 
       # environment.persistence's per-user bind mounts are done as root but
@@ -210,6 +210,8 @@
             ".config/zsh"
             ".cache/antidote"
             ".local/state/noctalia"
+            ".config/luciole" # declarative config.toml + runtime-owned settings.toml/colors.toml (Noctalia template)
+            ".local/state/luciole"
             ".config/blender"
             ".local/state/wireplumber"
             ".local/state/syncthing"
@@ -217,10 +219,6 @@
             ".cache/spotify"
             ".config/heroic"
             ".config/kdeconnect"
-            ".local/share/winboat-app"
-            ".config/winboat"
-            ".winboat"
-            "winboat"
             ".local/share/dev.stormix.deadlock-mod-manager"
             ".config/unity3d"
             ".local/share/RimSort"

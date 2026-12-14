@@ -5,10 +5,10 @@
     {
       home.packages = with pkgs; [
         jetbrains-toolbox
-        jetbrains.clion
-        jetbrains.idea
-        jetbrains.rider
-        jetbrains.webstorm
+        clion
+        intellij-idea
+        rider
+        webstorm
       ];
     };
 }
